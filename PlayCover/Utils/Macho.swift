@@ -60,14 +60,15 @@ class Macho {
         let dylibsToReplace = ["libswiftUIKit"]
 
         for dylib in dylibsToReplace {
-            let rpathDylib = "@rpath/\(dylib).dylib"
             let libDylib = "/System/iOSSupport/usr/lib/swift/\(dylib).dylib"
 
             // 1. Check if dylib LC exists
             // 2. If it exists, take notes of its command type and dylib struct
             // 3. Replace existing LC with new dylib path
 
-            try replaceLibrary(&binary, rpathDylib, libDylib)
+            for original in ["@rpath/\(dylib).dylib", "/usr/lib/swift/\(dylib).dylib"] {
+                try replaceLibrary(&binary, original, libDylib)
+            }
         }
     }
 

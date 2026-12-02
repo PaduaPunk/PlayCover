@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C10A00012FBC000000000001 /* AppCompatibility.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10A00022FBC000000000001 /* AppCompatibility.swift */; };
 		342787552E787EBB003A3C2F /* Keymapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 342787542E787EB9003A3C2F /* Keymapping.swift */; };
 		3447B5E52E28B46800FAA22F /* KeymapViewVM.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3447B5E42E28B46800FAA22F /* KeymapViewVM.swift */; };
 		34775E752D493B59001586C2 /* CachedAsyncImageWrapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34775E742D493B54001586C2 /* CachedAsyncImageWrapper.swift */; };
@@ -98,6 +99,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C10A00022FBC000000000001 /* AppCompatibility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCompatibility.swift; sourceTree = "<group>"; };
 		342787542E787EB9003A3C2F /* Keymapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keymapping.swift; sourceTree = "<group>"; };
 		3447B5E42E28B46800FAA22F /* KeymapViewVM.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeymapViewVM.swift; sourceTree = "<group>"; };
 		34775E742D493B54001586C2 /* CachedAsyncImageWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedAsyncImageWrapper.swift; sourceTree = "<group>"; };
@@ -342,6 +344,7 @@
 				92EE06DD274EC09F002C907B /* Entitlements.swift */,
 				5314D1ED26C402EC00A0A727 /* Shell.swift */,
 				92B4D38E2737CF3D0001D7BB /* PlayTools.swift */,
+				C10A00022FBC000000000001 /* AppCompatibility.swift */,
 				6E550A8A29BA507200EFC15C /* Macho.swift */,
 				68E48B9B295709BF00C39879 /* Cacher.swift */,
 				92A8AAC8275EFEA800D89B50 /* SystemConfig.swift */,
@@ -457,6 +460,7 @@
 				8783CFF326B8C52D00171041 /* Sources */,
 				8783CFF426B8C52D00171041 /* Frameworks */,
 				8783CFF526B8C52D00171041 /* Resources */,
+				C10A00032FBC000000000001 /* Build Clapper Compatibility */,
 				AA818CBC287AC1C6000BEE9D /* Copy Carthage frameworks */,
 				AAC28F222899A05B005057FB /* Codesign sparkle */,
 				36E7AB27288A0B64004C0C3A /* SwiftLint */,
@@ -557,6 +561,56 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		C10A00032FBC000000000001 /* Build Clapper Compatibility */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Compatibility/build.sh",
+				"$(SRCROOT)/Compatibility/ClapperCompatibility.m",
+				"$(SRCROOT)/Compatibility/ClapperLayout.m",
+				"$(SRCROOT)/Compatibility/ClapperZoomMenu.m",
+				"$(SRCROOT)/Compatibility/ClapperFacebookKeychain.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveLayout.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveDiagnostics.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveCryptoDiagnostics.m",
+				"$(SRCROOT)/Compatibility/ClapperPlaybackDiagnostics.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveKeychain.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveInput.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveScroll.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveComments.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveGoalReflection.swift",
+				"$(SRCROOT)/Compatibility/ClapperLiveGoalFilter.m",
+				"$(SRCROOT)/Compatibility/ClapperGroupSearch.m",
+				"$(SRCROOT)/Compatibility/ClapperSearchCompatibility.m",
+				"$(SRCROOT)/Compatibility/ClapperLiveRecording.h",
+				"$(SRCROOT)/Compatibility/ClapperLiveRecording.m",
+				"$(SRCROOT)/Compatibility/ClapperRecordingSave.h",
+				"$(SRCROOT)/Compatibility/ClapperRecordingSave.m",
+				"$(SRCROOT)/Compatibility/ClapperRecordingRecovery.h",
+				"$(SRCROOT)/Compatibility/ClapperRecordingRecovery.m",
+				"$(SRCROOT)/Compatibility/ClapperRecordingComposition.h",
+				"$(SRCROOT)/Compatibility/ClapperRecordingComposition.m",
+				"$(SRCROOT)/Compatibility/ClapperRecordingWriter.h",
+				"$(SRCROOT)/Compatibility/ClapperRecordingWriter.m",
+				"$(SRCROOT)/Compatibility/ClapperTencentRecording.m",
+				"$(SRCROOT)/Compatibility/ClapperAgoraRecording.m",
+				"$(SRCROOT)/Compatibility/ClapperCDNRecording.m",
+				"$(SRCROOT)/Compatibility/ClapperPrivacy.h",
+				"$(SRCROOT)/Compatibility/ClapperPrivacy.m",
+				"$(SRCROOT)/Compatibility/ClapperPrivacyPlayers.m",
+				"$(SRCROOT)/Compatibility/PrivacyAssets/WMS-Cover.png",
+			);
+			name = "Build Clapper Compatibility";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Compatibility/ClapperCompatibility.dylib",
+				"$(BUILT_PRODUCTS_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Compatibility/WMS-Cover.png",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "set -euo pipefail\n/bin/bash \"$SRCROOT/Compatibility/build.sh\" \"$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/Compatibility\"\n";
+		};
 		36E7AB27288A0B64004C0C3A /* SwiftLint */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -641,6 +695,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C10A00012FBC000000000001 /* AppCompatibility.swift in Sources */,
 				6E66B0D3289F5A010099B907 /* StoreAppView.swift in Sources */,
 				B67BC7162C3951E700315011 /* KeymapView.swift in Sources */,
 				6E66B0D528A0039D0099B907 /* ToastView.swift in Sources */,

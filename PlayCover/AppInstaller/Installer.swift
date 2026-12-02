@@ -98,6 +98,11 @@ class Installer {
                     try await PlayTools.installInIPA(app.executable)
                 }
 
+                if !export {
+                    try await AppCompatibility.installIfNeeded(info: app.info,
+                                                               executable: app.executable)
+                }
+
                 app.info.applicationCategoryType = applicationType
 
                 if !export {

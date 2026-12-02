@@ -52,8 +52,38 @@ struct AppSettingsData: Codable {
     var resizableAspectRatioHeight = 0
     var blockSleepSpamming = false
     var ignoreUnityKeyboardInitializationError = false
+    var appCompatibilityProfileVersion = 0
 
     init() {}
+
+    init(bundleIdentifier: String) {
+        self.init()
+        self.bundleIdentifier = bundleIdentifier
+        applyCompatibilityProfileIfNeeded()
+    }
+
+    /// Migrate once so later choices in the app's graphics settings are retained.
+    @discardableResult
+    mutating func applyCompatibilityProfileIfNeeded() -> Bool {
+        guard bundleIdentifier == "com.newsclapper.video", appCompatibilityProfileVersion < 4 else {
+            return false
+        }
+        resolution = 6
+        windowWidth = 390
+        windowHeight = 844
+        customScaler = 2
+        iosDeviceModel = "iPhone16,2"
+        keymapping = false
+        displayRotation = 0
+        inverseScreenValues = false
+        resizableAspectRatioType = 1
+        resizableAspectRatioWidth = 390
+        resizableAspectRatioHeight = 844
+        // Facebook's adapter uses the encrypted system keychain directly.
+        playChain = false
+        appCompatibilityProfileVersion = 4
+        return true
+    }
 
     // handle old 2.x settings where PlayChain did not exist yet
     init(from decoder: Decoder) throws {
@@ -95,6 +125,8 @@ struct AppSettingsData: Codable {
         blockSleepSpamming = try container.decodeIfPresent(Bool.self, forKey: .blockSleepSpamming) ?? false
         ignoreUnityKeyboardInitializationError = try container.decodeIfPresent(
             Bool.self, forKey: .ignoreUnityKeyboardInitializationError) ?? false
+        appCompatibilityProfileVersion = try container.decodeIfPresent(
+            Int.self, forKey: .appCompatibilityProfileVersion) ?? 0
     }
 }
 
@@ -129,16 +161,21 @@ class AppSettings {
         self.info = info
         settingsUrl = AppSettings.appSettingsDir.appendingPathComponent(info.bundleIdentifier)
                                                 .appendingPathExtension("plist")
-        var defaults = AppSettingsData()
-        defaults.bundleIdentifier = info.bundleIdentifier
-        settings = defaults
+        settings = AppSettingsData(bundleIdentifier: info.bundleIdentifier)
         if !decode() {
             preserveUnreadableSettingsIfPresent()
             encode()
         }
 
-        if settings.bundleIdentifier != info.bundleIdentifier {
-            settings.bundleIdentifier = info.bundleIdentifier
+        migrateCompatibilityProfile()
+    }
+
+    private func migrateCompatibilityProfile() {
+        var updatedSettings = settings
+        updatedSettings.bundleIdentifier = info.bundleIdentifier
+        let migrated = updatedSettings.applyCompatibilityProfileIfNeeded()
+        if migrated || settings.bundleIdentifier != info.bundleIdentifier {
+            settings = updatedSettings
         }
     }
 
@@ -166,9 +203,7 @@ class AppSettings {
     }
 
     public func reset() {
-        var defaults = AppSettingsData()
-        defaults.bundleIdentifier = info.bundleIdentifier
-        settings = defaults
+        settings = AppSettingsData(bundleIdentifier: info.bundleIdentifier)
     }
 
     @discardableResult

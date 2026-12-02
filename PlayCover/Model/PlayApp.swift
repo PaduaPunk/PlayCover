@@ -85,6 +85,11 @@ class PlayApp: BaseApp {
                 try PlayTools.installPluginInIPA(url)
             }
 
+            if try await AppCompatibility.installIfNeeded(info: info,
+                                                         executable: executable) {
+                try Shell.signApp(executable)
+            }
+
             if try !Entitlements.areEntitlementsValid(app: self) {
                 sign()
             }

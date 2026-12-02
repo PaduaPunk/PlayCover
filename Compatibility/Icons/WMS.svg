@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>Blue warehouse</title>
+  <rect x="64" y="64" width="896" height="896" rx="204" fill="#F4F6FA"/>
+  <rect x="70" y="70" width="884" height="884" rx="198" fill="none" stroke="#DCE3EE" stroke-width="12"/>
+  <g fill="none" stroke="#0874DF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M288 700V356L512 268L736 356V700" stroke-width="48"/>
+    <path d="M392 700V440H632V700" stroke-width="44"/>
+    <path d="M392 512H632M392 584H632M392 656H632" stroke-width="32"/>
+    <path d="M268 764H756" stroke-width="48"/>
+    <path d="M288 700H336M688 700H736" stroke-width="40"/>
+  </g>
+</svg>
