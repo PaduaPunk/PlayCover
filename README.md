@@ -113,6 +113,113 @@ parent and supported layout constraints.
 `Compatibility/test-live-input.sh` and `Compatibility/test-live-display-host.sh`
 check controller scope, delayed capture restrictions, credential isolation, view
 identity, restoration, resize and hit testing.
+For reproduction diagnostics, a test app copy can opt in with the Boolean
+`PlayCoverCaptureDiagnostics` Info.plist key before signing. The library logs
+bounded view metadata, capture state and numeric Live join/check errors while
+preserving the original error codes. Version-specific Swift storage is read only
+when its class, build, offset and allocation match. A uniform Catalyst superclass
+rebase is accepted only when every known anchor agrees; `readable=0` means the
+value is unavailable. Run
+`Compatibility/test-capture-diagnostics.sh` for layout guards, UBSan checks and
+NSError/CFError forwarding coverage. The diagnostic timer and error hooks stay
+disabled when the key is absent or false.
+The same flag enables SDK call and callback metadata, including anonymous recent
+room-entry comparisons. Identifiers are compared only in memory and expire after
+five seconds; they are never logged. `Compatibility/test-sdk-video-diagnostics.sh`
+checks argument forwarding, callback signatures and comparison bounds. The
+separate `PlayCoverSDKLogDiagnostics` Boolean enables a bounded SDK log classifier
+that emits only predefined flags and the verified numeric kick-code field. It
+does not print SDK messages, modules, participant identifiers or credentials.
+`Compatibility/test-sdk-log-diagnostics.sh` checks its parser, delegate forwarding,
+bootstrap, scope and bounded emission under UBSan.
+For client session investigation, `PlayCoverLiveSessionDiagnostics` additionally
+observes the app's normal join and join-check responses, including the verified
+`/api` base prefix. It logs only HTTP status, numeric business/error codes and
+response format. It never issues requests, changes sessions or inspects request
+bodies. `Compatibility/test-live-diagnostics.sh` covers endpoint scope, response
+redaction, buffer limits and delegate forwarding under UBSan.
+`PlayCoverCaptureAPIDiagnostics` adds passive observations of the verified native
+capture callbacks, automatic Live snapshots, the common analytics reporter and
+the SDK's capture-related entry points. It extracts only predefined bounded
+scalars and fixed event categories. Request summaries classify JSON, form,
+stream or opaque bodies and selected capture flags; identifiers, credentials,
+arbitrary headers, image data and signed upload URLs are never logged. Opaque
+traffic remains opaque. This flag also enables the numeric Live error and SDK
+observers without enabling the periodic view-tree scan.
+The capture API mode marks the first observed `NSURLSessionTask.resume` before
+forwarding it, so a pending response cannot hide the request's dispatch time.
+Known routes, other Live routes and the verified analytics route receive fixed
+labels. A resume event does not prove that a network packet was sent. The test
+suite covers enabled, API-only, disabled, unrelated, wrong-version and wrong-build
+modes, including nested resumes and native exception forwarding.
+An empty task body is only a property of the observed request snapshot; query
+parameters or an upload body supplied separately can still carry data.
+The query summary retains only the same small capture-related scalars and a
+fixed Live-snapshot category, with a 64 KiB URL limit and at most 128 items.
+Other query values remain omitted, including signed credentials and identifiers.
+`Compatibility/test-capture-signals.sh` checks both runtime class-name forms,
+original-call forwarding and the bounded pre-transport analytics classifier.
+On a native secure setter call, the API flag can also observe the verified
+Live model's recording-policy, role and RTC-platform scalars plus two pointer
+presence flags. Reads require the exact executable UUID, Catalyst platform,
+version, classes and validated storage layout; no model is changed. Emissions
+are capped at 64 per process. The optional bridge remains absent from standalone
+input fixtures and is checked in an optimized integrated fixture. Repeated native
+setters still observe a newly joined model when the secure Boolean stays equal;
+unchanged layout passes do not add policy reads. Presence flags alone do not
+establish that a private/exclusive override is active.
+Two independent experimental flags isolate the decorative field's behavior:
+`PlayCoverPreserveNativeLiveSecureField` forwards its latest native secure-mode
+request, and `PlayCoverKeepNativeLiveCanvas` retains the native content parent.
+Both default to false. They leave the incoming room policy and the app's network
+requests intact. `Compatibility/test-native-live-canvas.sh` covers the individual
+and combined modes, scope and restoration. A successful build or a Live link
+rejected before RTC entry does not validate either experiment as a playback fix.
+Existing LiteAV `.clog` files can be inspected with
+`python3 Compatibility/classify-sdk-logs.py FILE.clog`. The classifier uses raw
+DEFLATE in memory, caps compressed/decoded input and emits only validated process
+metadata and numeric kick-code counts. It writes no decoded log. Run
+`python3 Compatibility/SDKLogClassifierTests.py` for privacy, corruption, boundary
+and rotation checks. The format follows
+[Tencent's published `.clog` decompressor](https://cloud.tencent.com/document/faq/647/43021).
+`PlayCoverEnvironmentDiagnostics` observes the native environment check/report in
+this exact app build. It records only check events, bounded `env`/`detected`
+scalars and predefined reason categories; it never reads `reason_msg` or changes
+the checker or its report. `Compatibility/test-environment-diagnostics.sh` tests
+forwarding, privacy and scope in five UBSan modes.
+An experimental `PlayCoverMacEnvironmentCompatibility` Boolean opts this exact
+Catalyst build into correcting the iOS jailbreak loop's assumptions about the
+standard macOS shell and SSH executable. The native filesystem query still runs;
+only two literal paths at one verified executable callsite receive the platform
+correction. Platform, UUID, bundle, version and build must all match. Other
+filesystem calls and subsequent environment checks retain native behavior.
+`Compatibility/test-mac-environment.sh` covers these guards and forwarding.
+The runtime comparison confirmed a normal environment report with this option;
+RTC server removal continued in the tested Lives. The underlying removal trigger
+requires further evidence from the session service.
+`PlayCoverLiveAuthDiagnostics` enables a separate passive observer at TRTC room
+entry and role changes for the verified executable UUID and Catalyst build.
+It checks every public `IRTCParams` getter, records only fixed categories and
+presence flags, and compares the manager's primary token DTO with its main
+cloud's SDK arguments through bounded Swift stored-field reflection. PK
+sub-cloud tickets are inspected independently; the primary DTO is not their
+comparison source. Tencent TLS 2 tickets are decoded
+only in memory, with compressed and decoded size limits. Reports contain claim
+equality, relative expiry, room addressing mode and receive/publish privilege
+flags. Parsing does not verify a signature; signatures are never generated or
+changed. Credentials, account IDs, room IDs and decoded bodies are never logged.
+Fixed summaries are split into numbered JSON chunks below the unified-log
+argument limit; tests reconstruct every leaf to detect truncation or omissions.
+`Compatibility/test-auth-ticket-inspector.sh`,
+`Compatibility/test-live-auth-reflection.sh` and
+`Compatibility/test-live-auth-diagnostics.sh` cover malformed input, limits,
+redaction and native-call forwarding. API diagnostics also compare the HTTP
+server clock with the client clock using a bounded relative difference.
+`Compatibility/build-native-baseline.sh OUTPUT_DIRECTORY [--mac-environment]`
+builds a comparison library with only the two keychain adapters; the optional
+flag adds the narrow macOS environment correction. This baseline contains no
+UIKit, screen-capture, recording or RTC hooks. It is a diagnostic control, not a
+replacement for the full library.
 On Mac, horizontal wheel/trackpad scrolling and mouse dragging use Live's existing
 left/right actions; enabled child controls and gift grids keep their own input.
 The comment editor ignores passive pointer hit tests when deciding whether to

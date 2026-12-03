@@ -22,8 +22,18 @@ objc_sources=(
     "ClapperFacebookKeychain.m"
     "ClapperLiveLayout.m"
     "ClapperLiveDiagnostics.m"
+    "ClapperClientParameterSummary.m"
     "ClapperLiveCryptoDiagnostics.m"
     "ClapperPlaybackDiagnostics.m"
+    "ClapperCaptureDiagnostics.m"
+    "ClapperLiveCheckDiagnostics.m"
+    "ClapperSDKVideoDiagnostics.m"
+    "ClapperAuthTicketInspector.m"
+    "ClapperLiveAuthDiagnostics.m"
+    "ClapperSDKLogDiagnostics.m"
+    "ClapperEnvironmentDiagnostics.m"
+    "ClapperCaptureSignals.m"
+    "ClapperMacEnvironment.m"
     "ClapperLiveKeychain.m"
     "ClapperLiveInput.m"
     "ClapperLiveScroll.m"
@@ -61,9 +71,10 @@ done
     -parse-as-library -O -warnings-as-errors -emit-library \
     -framework Foundation -framework UIKit -framework Security \
     -framework AVFoundation -framework CoreMedia -framework CoreVideo \
-    -framework CoreImage -framework AudioToolbox \
+    -framework CoreImage -framework AudioToolbox -lz \
     -Xlinker -install_name -Xlinker @executable_path/Frameworks/ClapperCompatibility.dylib \
-    "$source_directory/ClapperLiveGoalReflection.swift" "${objects[@]}" \
+    "$source_directory/ClapperLiveGoalReflection.swift" \
+    "$source_directory/ClapperLiveAuthReflection.swift" "${objects[@]}" \
     -o "$output_directory/ClapperCompatibility.dylib"
 
 /usr/bin/codesign --force --sign - "$output_directory/ClapperCompatibility.dylib"

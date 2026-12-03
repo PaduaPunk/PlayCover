@@ -7,6 +7,8 @@
 #import <Foundation/Foundation.h>
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
+#import <os/log.h>
+#import <dlfcn.h>
 #import <string.h>
 #import <math.h>
 
@@ -27,6 +29,8 @@
 @property(nonatomic, weak) UITextField *field;
 @property(nonatomic, weak) UIView *wrapper;
 @property(nonatomic) BOOL requestedSecure;
+@property(nonatomic) BOOL diagnosticObserved;
+@property(nonatomic) BOOL diagnosticSecure;
 @end
 @implementation PCLiveInputCaptureState @end
 
@@ -45,10 +49,33 @@ static NSMutableArray *PCLiveInputObservers;
 static BOOL PCLiveInputInstalled;
 static BOOL PCLiveInputLoggedApplied;
 static BOOL PCLiveInputLoggedCanvas;
+static NSInteger PCLiveInputLastInstallStatus = -1;
 static char PCLiveInputCanvasKey;
 static char PCLiveInputCaptureKey;
 static _Thread_local BOOL PCLiveInputAdjusting;
 static void PCLivePrepareDecorativeInput(UIView *wrapper);
+
+static BOOL PCLiveInputPreserveNativeSecureField(void) {
+    id enabled = [NSBundle.mainBundle objectForInfoDictionaryKey:@"PlayCoverPreserveNativeLiveSecureField"];
+    return [enabled isKindOfClass:NSNumber.class] && [enabled boolValue];
+}
+
+static void PCLiveInputObserveSecureRequest(PCLiveInputCaptureState *state, BOOL nativeSetter) {
+    id enabled = [NSBundle.mainBundle objectForInfoDictionaryKey:@"PlayCoverCaptureAPIDiagnostics"];
+    if (state == nil || ![enabled isKindOfClass:NSNumber.class] || ![enabled boolValue]) return;
+    BOOL changed = !state.diagnosticObserved || state.diagnosticSecure != state.requestedSecure;
+    if (changed) {
+        state.diagnosticObserved = YES;
+        state.diagnosticSecure = state.requestedSecure;
+        os_log(OS_LOG_DEFAULT, "[PlayCover] Capture API nativeSecureRequested=%{public}d actualSecure=%{public}d captured=%{public}d",
+            state.requestedSecure, state.field.secureTextEntry, UIScreen.mainScreen.isCaptured);
+    }
+    if (!changed && !nativeSetter) return;
+    // Optional exported bridge; no undefined symbol or weak interposition is
+    // required in standalone fixtures. Retry lookup if the module loads later.
+    void (*observePolicy)(UIView *) = (void *)dlsym(RTLD_DEFAULT, "PCCaptureObserveNativeLivePolicy");
+    if (observePolicy != NULL) observePolicy(state.wrapper);
+}
 
 static BOOL PCLiveInputHasLiveOwner(UIView *wrapper) {
     UIResponder *responder = wrapper;
@@ -112,9 +139,12 @@ static PCLiveInputCaptureState *PCLiveInputPrepareCapture(UIView *wrapper, UITex
         objc_setAssociatedObject(wrapper, &PCLiveInputCaptureKey, state, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
         objc_setAssociatedObject(field, &PCLiveInputCaptureKey, state, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
     }
-    // Room refreshes set this flag independently of UIScreen.isCaptured. This
-    // also covers layouts whose transforms or constraints prevent canvas lift.
-    if (field.secureTextEntry) PCLiveInputOriginalSecure(field, @selector(setSecureTextEntry:), NO);
+    // Keep the remembered native request independent from the canvas A/B mode.
+    // The opt-in experiment forwards that request; the default stays capturable.
+    BOOL actualSecure = PCLiveInputPreserveNativeSecureField() ? state.requestedSecure : NO;
+    if (field.secureTextEntry != actualSecure)
+        PCLiveInputOriginalSecure(field, @selector(setSecureTextEntry:), actualSecure);
+    PCLiveInputObserveSecureRequest(state, NO);
     return state;
 }
 
@@ -122,7 +152,8 @@ static void PCLiveInputSetSecure(UITextField *field, SEL selector, BOOL secure) 
     if (PCLiveInputDecorativeHost(field, nil)) {
         PCLiveInputCaptureState *state = PCLiveInputPrepareCapture((UIView *)field.delegate, field);
         state.requestedSecure = secure;
-        PCLiveInputOriginalSecure(field, selector, NO);
+        PCLiveInputOriginalSecure(field, selector, PCLiveInputPreserveNativeSecureField() ? secure : NO);
+        PCLiveInputObserveSecureRequest(state, YES);
         return;
     }
     // A field that becomes a real input or leaves Live immediately resumes its
@@ -168,6 +199,12 @@ static void PCLiveInputPrepareCanvas(UIView *wrapper, UITextField *field, UIView
     // Replacing either native ivar invalidates our ownership proof. Never move
     // an old or unrelated subtree based on an association from another host.
     if (state != nil && (state.field != field || state.clearView != clearView)) return;
+    // Control the content hierarchy independently from the secure-field A/B.
+    id nativeCanvas = [NSBundle.mainBundle objectForInfoDictionaryKey:@"PlayCoverKeepNativeLiveCanvas"];
+    if ([nativeCanvas isKindOfClass:NSNumber.class] && [nativeCanvas boolValue]) {
+        PCLiveInputRestoreCanvas(wrapper, field, clearView, state);
+        return;
+    }
     if (state.lifted && clearView.superview != wrapper) PCLiveInputRestoreCanvas(wrapper, field, clearView, state);
     if (!PCLiveInputDecorativeHost(field, wrapper)) {
         PCLiveInputRestoreCanvas(wrapper, field, clearView, state);
@@ -392,7 +429,12 @@ static BOOL PCInstallLiveInput(Class target) {
 static void PCLiveRetryInputInstall(void) {
     Class target = objc_getClass(PCLiveInputMangledName);
     if (target == Nil) target = NSClassFromString(PCLiveInputSwiftName);
-    PCInstallLiveInput(target);
+    BOOL installed = PCInstallLiveInput(target);
+    NSInteger status = (target != Nil ? 1 : 0) | (installed ? 2 : 0);
+    if (PCLiveInputLastInstallStatus != status) {
+        PCLiveInputLastInstallStatus = status;
+        NSLog(@"[PlayCover] Live input/capture installation found=%d installed=%d", target != Nil, installed);
+    }
 }
 
 @interface PCClapperLiveInput : NSObject
